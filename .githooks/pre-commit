@@ -1,0 +1,3 @@
+#!/bin/sh
+[ -d .venv/Scripts ] && BIN=.venv/Scripts/ || BIN=.venv/bin/
+"${BIN}ruff" check . || exit 1

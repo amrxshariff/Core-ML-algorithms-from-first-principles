@@ -1,0 +1,13 @@
+#!/bin/sh
+# Use the project venv's tools when present, so the hook works without activation.
+# Git runs pre-push hooks from the repository root.
+if [ -d .venv/Scripts ]; then
+    BIN=.venv/Scripts/   # Windows venv layout
+elif [ -d .venv/bin ]; then
+    BIN=.venv/bin/       # POSIX venv layout
+else
+    BIN=                 # fall back to whatever is on PATH
+fi
+
+"${BIN}ruff" check . || exit 1
+"${BIN}python" -m pytest -q -m "not network" || exit 1
